@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Likith Choudhary | Student &amp; Developer</title>
+<meta name="description" content="Likith Choudhary is a student interested in programming, artificial intelligence, physics and space exploration, exploring web development and astrophysics.">
+<meta name="author" content="Likith Choudhary">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Likith Choudhary | Student & Developer">
+<meta property="og:description" content="Student exploring programming, artificial intelligence, physics and space exploration.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://likithchoudhary23-sudo.github.io/portfolio/">
+<meta property="og:image" content="https://likithchoudhary23-sudo.github.io/portfolio/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<link rel="stylesheet" href="style.css">
+
+<!-- JSON-LD structured data: only facts explicitly provided, nothing invented -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Likith Choudhary",
+  "sameAs": ["https://github.com/likithchoudhary23-sudo"],
+  "description": "Student interested in programming, artificial intelligence, physics and space exploration.",
+  "knowsAbout": [
+    "Python",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Artificial Intelligence",
+    "Web Development",
+    "Physics",
+    "Astrophysics",
+    "Cosmology"
+  ]
+}
+</script>
+</head>
+<body>
+
+<div id="preloader" aria-hidden="true">
+    <div class="pl-top">LIKITH CHOUDHARY</div>
+    <div class="pl-count"><span id="plNum">0</span><i>%</i></div>
+    <div class="pl-bar"><span id="plBar"></span></div>
+</div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- Crescent moon, fixed on the right of every section -->
+<div class="moon" aria-hidden="true"></div>
+
+<!-- Skill definition popup -->
+<div class="modal" id="skillModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="skillTitle">
+        <button type="button" class="modal-close" id="skillClose" aria-label="Close">&times;</button>
+        <p class="section-label">Skill</p>
+        <h3 id="skillTitle"></h3>
+        <p id="skillText"></p>
+    </div>
+</div>
+
+<!-- Floating glass navigation -->
+<nav>
+    <a href="#" class="logo">LC</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-nav>Home</a></li>
+        <li><a href="#about" data-nav>About</a></li>
+        <li><a href="#projects" data-nav>Projects</a></li>
+        <li><a href="#skills" data-nav>Skills</a></li>
+        <li><a href="#interests" data-nav>Interests</a></li>
+        <li><a href="#contact" data-nav>Contact</a></li>
+    </ul>
+</nav>
+
+<main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg" aria-hidden="true"><canvas id="bg-canvas"></canvas></div>
+        <div class="container hero-content">
+            <!-- Descriptive copy kept for search engines and screen readers, hidden visually -->
+            <div class="sr-only">
+                <p>I'm a student exploring software development, artificial intelligence, physics and the science of space.</p>
+            </div>
+            <h1 aria-label="Likith Choudhary"><span class="ln" aria-hidden="true">LIKITH</span><span class="ln" aria-hidden="true">CHOUDHARY</span></h1>
+            <h2 class="tagline">Student · Developer · Physics &amp; Space Enthusiast</h2>
+            <div class="buttons">
+                <a href="#projects" class="btn btn-primary">Explore My Work</a>
+                <a href="#about" class="btn btn-secondary">About Me</a>
+            </div>
+        </div>
+        <span class="scroll-cue" aria-hidden="true"></span>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container reveal about-layout">
+            <div class="about-photo">
+                <div class="flip-inner" id="photoFlip">
+                    <div class="face front"><img src="flip-photo.jpg" alt="Illustrated skull holding a red rose"></div>
+                    <div class="face back" aria-hidden="true"><img src="flip-earth.jpg" alt="Globe made of letters and symbols"></div>
+                </div>
+                <div class="photo-star" id="photoStar" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 0C12.8 7.2 16.8 11.2 24 12C16.8 12.8 12.8 16.8 12 24C11.2 16.8 7.2 12.8 0 12C7.2 11.2 11.2 7.2 12 0Z"/></svg></div>
+            </div>
+            <div class="about-text">
+                <p class="section-label">About</p>
+                <h2 class="section-title">About Me</h2>
+                <p class="section-text">I like building things that make hard ideas easier to explore. My projects so far include a 3D visualizer for relativity and black holes, an interactive neuroscience lab, a local AI assistant, and a microgrid simulation. I'm learning Python and web development, with a particular interest in astrophysics and cosmology.</p>
+                <blockquote class="about-quote" id="aboutQuote">Trying to find intelligent life in the universe. Starting with my report card.</blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container reveal">
+            <p class="section-label">Projects</p>
+            <h2 class="section-title">Selected Work</h2>
+            <div class="grid">
+                <div class="card featured-project">
+                    <div class="project-preview" aria-hidden="true"><img src="shots/cosmos.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+                    <p class="project-category">Scientific Visualization / 3D Web Development</p>
+                    <h3>COSMOS NOVA — Interactive Universe</h3>
+                    <p>A 3D interactive astronomy and general relativity visualization built with Three.js. Explore the solar system, black holes, wormholes, spacetime curvature and gravitational time dilation, with full touch and keyboard controls.</p>
+                    <div class="tech-tags">
+                        <span>Three.js</span>
+                        <span>Vite</span>
+                        <span>JavaScript</span>
+                        <span>WebGL</span>
+                    </div>
+                    <a href="https://cosmos-nova.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary explore-btn">Explore COSMOS</a>
+                </div>
+                <div class="card featured-project neurolink-project">
+                    <div class="project-preview neuro-preview" aria-hidden="true"><img src="shots/neurolink.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+                    <p class="project-category">Interactive Neuroscience / Educational Web App</p>
+                    <h3>NEUROLINK — Neural Science Lab</h3>
+                    <p>A hands-on browser workspace for exploring neurons, signals and learning systems: a leaky integrate-and-fire neuron simulator, a tiny neural network that learns XOR, a 3D brain explorer with optional hand-gesture control, and a synthetic signal studio.</p>
+                    <div class="tech-tags">
+                        <span>Neuron Model</span>
+                        <span>Neural Network</span>
+                        <span>3D Brain Explorer</span>
+                        <span>Signal Studio</span>
+                    </div>
+                    <a href="https://neurolink-khaki.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary explore-btn">Open NeuroLink</a>
+                </div>
+                <div class="card">
+                    <h3>Nova <span class="wip-tag">In progress</span></h3>
+                    <p>A personal AI assistant for the desktop, exploring conversational AI, memory, voice and automation.</p>
+                    <div class="tech-tags">
+                        <span>Python</span>
+                        <span>Local AI</span>
+                        <span>Voice</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>SOILPOWER: The Living Grid <span class="wip-tag">In progress</span></h3>
+                    <p>An interactive simulation of a village microgrid powered by microbial fuel cells, built for a school science expo.</p>
+                    <div class="tech-tags">
+                        <span>Simulation</span>
+                        <span>Microbial Fuel Cells</span>
+                        <span>Science Expo</span>
+                    </div>
+                    <!-- TODO: add the live link, e.g. <a href="https://YOUR-SOILPOWER-URL" target="_blank" rel="noopener" class="btn btn-primary explore-btn">Open SOILPOWER</a> -->
+                </div>
+                <div class="card">
+                    <h3>More on GitHub</h3>
+                    <p>Smaller experiments, code and work in progress live on my GitHub.</p>
+                    <a href="https://github.com/likithchoudhary23-sudo" target="_blank" rel="noopener" class="btn btn-secondary explore-btn">Visit GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="container reveal">
+            <p class="section-label">Skills</p>
+            <h2 class="section-title">What I Work With</h2>
+            <p class="skill-hint">Tap a skill to see what it means.</p>
+            <div class="skills">
+                <button type="button" class="skill" data-skill="Python">Python</button>
+                <button type="button" class="skill" data-skill="HTML">HTML</button>
+                <button type="button" class="skill" data-skill="CSS">CSS</button>
+                <button type="button" class="skill" data-skill="JavaScript">JavaScript</button>
+                <button type="button" class="skill" data-skill="Artificial Intelligence">Artificial Intelligence</button>
+                <button type="button" class="skill" data-skill="Web Development">Web Development</button>
+                <button type="button" class="skill" data-skill="Physics">Physics</button>
+                <button type="button" class="skill" data-skill="Astrophysics">Astrophysics</button>
+                <button type="button" class="skill" data-skill="Cosmology">Cosmology</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section id="interests">
+        <div class="container reveal">
+            <p class="section-label">Interests</p>
+            <h2 class="section-title">Things That Fascinate Me</h2>
+            <div class="interests-wrap">
+                <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+                <div class="interest-labels">
+                    <span class="interest-tag">Cosmology</span>
+                    <span class="interest-tag">Astrophysics</span>
+                    <span class="interest-tag">Artificial Intelligence</span>
+                    <span class="interest-tag">Software Engineering</span>
+                    <span class="interest-tag">Space Exploration</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURRENTLY LEARNING -->
+    <section id="learning">
+        <div class="container reveal">
+            <p class="section-label">Currently Learning</p>
+            <h2 class="section-title">Currently Learning</h2>
+            <div class="learning-box">
+                <p>Python, advanced programming concepts, web development, AI and physics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SWEET SPOT -->
+    <section id="sweet">
+        <div class="container reveal">
+            <p class="section-label">Off the Clock</p>
+            <h2 class="section-title">My Sweet Spot</h2>
+            <div class="sweet-layout">
+                <div class="learning-box sweet-box">
+                    <p>I love cheesecake. 🍰</p>
+                </div>
+                <figure class="sweet-photo">
+                    <img src="cheesecake.jpg" alt="A slice of cheesecake topped with whipped cream, berries and mint" loading="lazy">
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONAL -->
+    <section id="personal">
+        <div class="container reveal">
+            <p class="section-label">Beyond the Work</p>
+            <h2 class="section-title">A Little More About Me</h2>
+            <div class="personal">
+                <div class="personal-row">
+                    <span class="personal-label">Curious about</span>
+                    <span class="personal-value">Space, physics, AI, and how software can make complex ideas interactive</span>
+                </div>
+                <div class="personal-row">
+                    <span class="personal-label">A little puzzle</span>
+                    <span class="personal-value">Ridge · Island · Yarn · Area</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container reveal">
+            <div class="contact-box">
+                <h2 class="section-title">Let's Build Something</h2>
+                <p>Have an interesting idea or project?</p>
+                <div class="contact-actions">
+                    <a href="https://github.com/likithchoudhary23-sudo" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Find me on GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <p>&copy; <span id="year">2027</span> Likith Choudhary<br>Special credits: Siddharth S</p>
+        <div class="socials">
+            <a href="https://github.com/likithchoudhary23-sudo" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
