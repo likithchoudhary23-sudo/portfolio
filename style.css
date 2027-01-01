@@ -1322,3 +1322,17 @@ a:focus-visible, button:focus-visible {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+.project-author {
+    display: inline-flex;
+    margin: 2px 0 10px;
+    padding: 5px 9px;
+    border: 1px solid rgba(156, 232, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(69, 144, 185, 0.08);
+    color: #b8dcf3;
+    font: 600 9px/1.2 Inter, "Segoe UI", system-ui, sans-serif;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
