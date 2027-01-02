@@ -19,7 +19,7 @@ This repository includes a GitHub Actions workflow that publishes the site whene
 
 ## Appearance and motion
 
-Use the controls in the navigation bar to switch between light and dark mode or choose a palette. The choice is saved in the browser. Project cards tilt gently on desktop pointers, and the photo has a visible flip control. Scroll motion respects the device's reduced-motion setting. The hero canvas runs at a lower frame rate and the interests canvas pauses while it is offscreen.
+Use the controls in the navigation bar to switch between light and dark mode or choose a palette. The choice is saved in the browser. Each palette changes the page surfaces and typography; Arctic & Ink uses an icy, water-lit heading treatment. Scroll reveals use brief glass facets and a page-crumble entrance, and project cards tilt gently on desktop pointers. The About section keeps the skeleton artwork as its only photo. Motion respects the device's reduced-motion setting. The hero canvas runs at a lower frame rate and the interests canvas pauses while it is offscreen.
 
 The contact links open a new email to Likith Choudhary.
 
