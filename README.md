@@ -13,13 +13,13 @@ This repository includes a GitHub Actions workflow that publishes the site whene
 ## Contents
 
 - `index.html` — page content and metadata
-- `style.css` — responsive layout, six palettes, light/dark modes, and reduced-motion support
+- `style.css` — responsive layout, six dark palettes, and reduced-motion support
 - `script.js` — navigation, scroll reveals, lightweight canvas effects, theme persistence, and small interactions
 - Image files — project and portfolio artwork
 
 ## Appearance and motion
 
-Use the controls in the navigation bar to switch between light and dark mode or choose a palette. The choice is saved in the browser. Each palette changes the page surfaces and typography; Arctic & Ink uses an icy, water-lit heading treatment. Scroll reveals use brief glass facets and a page-crumble entrance, and project cards tilt gently on desktop pointers. The About section keeps the skeleton artwork as its only photo. Motion respects the device's reduced-motion setting. The hero canvas runs at a lower frame rate and the interests canvas pauses while it is offscreen.
+Use the palette control in the navigation bar to choose one of six dark color themes. The choice is saved in the browser. Each palette changes the page surfaces and typography; Arctic & Ink uses an icy, water-lit heading treatment. Scroll reveals use brief glass facets and a page-crumble entrance, and project cards tilt gently on desktop pointers. The About section keeps the skeleton artwork as its only photo. Motion respects the device's reduced-motion setting. The hero canvas runs at a lower frame rate and the interests canvas pauses while it is offscreen.
 
 The contact links open a new email to Likith Choudhary.
 
