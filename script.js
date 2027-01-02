@@ -452,25 +452,18 @@ document.querySelectorAll('.grid, .skills, .interest-labels').forEach(group => {
 })();
 
 
-// ===== User-controlled theme: six palettes and a light / dark mode =====
+// ===== User-controlled theme: six dark palettes =====
 (function themeControls() {
     const root = document.documentElement;
-    const modeButton = document.getElementById('modeToggle');
     const picker = document.getElementById('themePicker');
     const choices = Array.from(document.querySelectorAll('.palette-choice'));
     const validPalettes = new Set(choices.map(button => button.dataset.palette));
-    const modeValues = new Set(['light', 'dark']);
-    let mode = modeValues.has(root.dataset.mode) ? root.dataset.mode : 'dark';
     let palette = validPalettes.has(root.dataset.palette) ? root.dataset.palette : 'gold';
     function apply(save = true) {
-        root.dataset.mode = mode; root.dataset.palette = palette;
-        modeButton.setAttribute('aria-pressed', String(mode === 'dark'));
-        modeButton.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-        modeButton.querySelector('.mode-label').textContent = mode === 'dark' ? 'Dark' : 'Light';
+        root.dataset.palette = palette;
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.palette === palette)));
-        if (save) { try { localStorage.setItem('likith-portfolio-theme', JSON.stringify({ mode, palette })); } catch (_) {} }
+        if (save) { try { localStorage.setItem('likith-portfolio-theme', JSON.stringify({ palette })); } catch (_) {} }
     }
-    modeButton.addEventListener('click', () => { mode = mode === 'dark' ? 'light' : 'dark'; apply(); });
     choices.forEach(button => button.addEventListener('click', () => { palette = button.dataset.palette; apply(); picker.open = false; }));
     document.addEventListener('click', event => { if (picker.open && !picker.contains(event.target)) picker.open = false; });
     apply(false);
