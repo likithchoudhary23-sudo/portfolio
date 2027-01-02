@@ -1418,6 +1418,11 @@ nav { border-color: var(--line); }
 .tech-tags span, .skill { border-color: var(--line); }
 .project-author { color: var(--ink); background: color-mix(in srgb, var(--surface) 80%, var(--accent) 20%); border-color: var(--line); }
 .moon { filter: brightness(0) saturate(100%) invert(82%) sepia(19%) saturate(701%) hue-rotate(350deg) brightness(101%) contrast(94%); opacity: .2; }
+:root[data-mode="dark"][data-palette="arctic"] .moon { filter: brightness(0) saturate(100%) invert(80%) sepia(32%) saturate(1150%) hue-rotate(163deg) brightness(104%) contrast(100%); }
+:root[data-mode="dark"][data-palette="emerald"] .moon { filter: brightness(0) saturate(100%) invert(80%) sepia(20%) saturate(1050%) hue-rotate(93deg) brightness(101%) contrast(93%); }
+:root[data-mode="dark"][data-palette="amethyst"] .moon { filter: brightness(0) saturate(100%) invert(79%) sepia(20%) saturate(1550%) hue-rotate(217deg) brightness(104%) contrast(95%); }
+:root[data-mode="dark"][data-palette="rose"] .moon { filter: brightness(0) saturate(100%) invert(77%) sepia(25%) saturate(1400%) hue-rotate(293deg) brightness(102%) contrast(97%); }
+:root[data-mode="dark"][data-palette="copper"] .moon { filter: brightness(0) saturate(100%) invert(77%) sepia(23%) saturate(1200%) hue-rotate(331deg) brightness(100%) contrast(96%); }
 :root[data-mode="light"] body { color: #171b24; }
 :root[data-mode="light"] :is(h1,h2,h3,p,blockquote,li,.personal-value,.sweet-box p) { color: var(--ink); }
 :root[data-mode="light"] :is(.section-text,.card p,.learning-box p,.contact-box p,.personal-label,.skill-hint,footer) { color: var(--muted); }
