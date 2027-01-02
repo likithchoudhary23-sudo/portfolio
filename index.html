@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");try{const p=JSON.parse(localStorage.getItem("likith-portfolio-theme")||"{}");document.documentElement.dataset.mode=p.mode||"dark";document.documentElement.dataset.palette=p.palette||"gold"}catch{document.documentElement.dataset.mode="dark";document.documentElement.dataset.palette="gold"}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Likith Choudhary | Student &amp; Developer</title>
 <meta name="description" content="Likith Choudhary is a student interested in programming, artificial intelligence, physics and space exploration, exploring web development and astrophysics.">
@@ -44,11 +44,6 @@
 </head>
 <body>
 
-<div id="preloader" aria-hidden="true">
-    <div class="pl-top">LIKITH CHOUDHARY</div>
-    <div class="pl-count"><span id="plNum">0</span><i>%</i></div>
-    <div class="pl-bar"><span id="plBar"></span></div>
-</div>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <a href="#main" class="skip-link">Skip to content</a>
@@ -80,6 +75,20 @@
         <li><a href="#interests" data-nav>Interests</a></li>
         <li><a href="#contact" data-nav>Contact</a></li>
     </ul>
+    <div class="theme-controls" aria-label="Appearance settings">
+        <button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode"><span aria-hidden="true">☼</span><span class="mode-label">Light</span></button>
+        <details class="theme-picker" id="themePicker">
+            <summary><span class="palette-dot" aria-hidden="true"></span> Palette</summary>
+            <div class="theme-menu" role="group" aria-label="Choose a color palette">
+                <button type="button" class="palette-choice" data-palette="gold" aria-pressed="true"><span></span>Gold &amp; Obsidian</button>
+                <button type="button" class="palette-choice" data-palette="arctic" aria-pressed="false"><span></span>Arctic &amp; Ink</button>
+                <button type="button" class="palette-choice" data-palette="emerald" aria-pressed="false"><span></span>Emerald &amp; Graphite</button>
+                <button type="button" class="palette-choice" data-palette="amethyst" aria-pressed="false"><span></span>Amethyst &amp; Midnight</button>
+                <button type="button" class="palette-choice" data-palette="rose" aria-pressed="false"><span></span>Rose &amp; Charcoal</button>
+                <button type="button" class="palette-choice" data-palette="copper" aria-pressed="false"><span></span>Copper &amp; Navy</button>
+            </div>
+        </details>
+    </div>
 </nav>
 
 <main id="main">
@@ -110,6 +119,7 @@
                     <div class="face front"><img src="flip-photo.jpg" alt="Illustrated skull holding a red rose"></div>
                     <div class="face back" aria-hidden="true"><img src="flip-earth.jpg" alt="Globe made of letters and symbols"></div>
                 </div>
+                <button class="photo-flip-button" id="photoFlipButton" type="button" aria-label="Show the next photo">Flip photo <span aria-hidden="true">↻</span></button>
                 <div class="photo-star" id="photoStar" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 0C12.8 7.2 16.8 11.2 24 12C16.8 12.8 12.8 16.8 12 24C11.2 16.8 7.2 12.8 0 12C7.2 11.2 11.2 7.2 12 0Z"/></svg></div>
             </div>
             <div class="about-text">
@@ -278,6 +288,7 @@
                 <p>Have an interesting idea or project?</p>
                 <div class="contact-actions">
                     <a href="https://github.com/likithchoudhary23-sudo" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Find me on GitHub</a>
+                    <a class="btn btn-secondary email-link" data-email-link href="#contact">Email me</a>
                 </div>
             </div>
         </div>
@@ -290,6 +301,7 @@
         <p>&copy; <span id="year">2027</span> Likith Choudhary<br>Special credits: Siddharth S</p>
         <div class="socials">
             <a href="https://github.com/likithchoudhary23-sudo" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="email-link" data-email-link href="#contact">Email</a>
         </div>
     </div>
 </footer>
