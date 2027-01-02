@@ -79,7 +79,7 @@ nav {
     background: rgba(15, 15, 15, 0.72);
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: 18px;
-    backdrop-filter: blur(18px);
+    backdrop-filter: blur(10px);
     z-index: 1000;
 }
 
@@ -1375,6 +1375,8 @@ a:focus-visible, button:focus-visible {
 :root[data-mode="light"] .card p,
 :root[data-mode="light"] .contact-box p { color: var(--muted); text-shadow: none; }
 :root[data-mode="light"] .hero h1 { color: var(--ink); }
+:root[data-mode="light"] #bg-canvas { opacity: .12; }
+:root[data-mode="light"] .hero-bg::after { opacity: .12; }
 :root[data-mode="light"] .btn-primary { background: var(--accent); color: #171717; box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 22%, transparent); }
 :root[data-mode="light"] .btn-secondary,
 :root[data-mode="light"] .skill { color: var(--ink); background: color-mix(in srgb, var(--surface) 85%, transparent); border-color: var(--line); }
