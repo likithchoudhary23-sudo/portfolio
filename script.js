@@ -27,6 +27,7 @@ if (reduceMotion) {
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
+                addGlassShards(entry.target);
                 entry.target.classList.add('is-visible');
                 revealObserver.unobserve(entry.target);
             }
@@ -36,6 +37,21 @@ if (reduceMotion) {
     revealEls.forEach(el => revealObserver.observe(el));
 } else {
     revealEls.forEach(el => el.classList.add('is-visible'));
+}
+
+// Small, one-shot glass facets accent each section's scroll reveal.
+function addGlassShards(target) {
+    if (reduceMotion || target.querySelector('.reveal-shards')) return;
+    const layer = document.createElement('span');
+    layer.className = 'reveal-shards';
+    layer.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 6; i++) {
+        const shard = document.createElement('i');
+        shard.style.setProperty('--shard', i);
+        layer.appendChild(shard);
+    }
+    target.appendChild(layer);
+    setTimeout(() => layer.remove(), 900);
 }
 
 // ===== Active nav link on scroll =====
@@ -359,98 +375,6 @@ document.querySelectorAll('[data-email-link]').forEach(link => { link.href = 'ma
     modal.addEventListener('click', e => { if (e.target === modal) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
 })();
-
-// ===== Secret photo flip: four images, each with its own gesture =====
-//  0 skull    --(PC: up, up | touch: 3 taps)-->                                 1 globe
-//  1 globe    --(PC: 3 clicks, down, down | touch: 5 taps, wait 3s, tap)-->     2 portrait
-//  2 portrait --(PC: 2 clicks, up | touch: 2 taps, swipe up)-->                 3 original photo
-//  2 or 3     --(PC: up, up | touch: 3 taps)-->                                 0 skull
-(function photoFlip() {
-    const inner = document.getElementById('photoFlip');
-    if (!inner) return;
-    const faces = { front: inner.querySelector('.front'), back: inner.querySelector('.back') };
-    const IMGS = [
-        { src: 'flip-photo.jpg', alt: 'Illustrated skull holding a red rose' },
-        { src: 'flip-earth.jpg', alt: 'Globe made of letters and symbols' },
-        { src: 'flip-portrait.jpg', alt: 'Illustrated profile portrait in red digital rain' },
-        { src: 'profile.jpg', alt: 'Portrait of Likith Choudhary' }
-    ];
-    let state = 0;
-
-    function goTo(n) {
-        const flipped = inner.classList.contains('flipped');
-        const img = faces[flipped ? 'front' : 'back'].querySelector('img');   // the face that is turned away right now
-        img.src = IMGS[n].src; img.alt = IMGS[n].alt;
-        const on = inner.classList.toggle('flipped');
-        faces.front.setAttribute('aria-hidden', String(on));
-        faces.back.setAttribute('aria-hidden', String(!on));
-        state = n;
-    }
-    const TAP3 = { 0: 1, 2: 0, 3: 0 };       // where 3 quick taps lead
-    const touchMode = window.matchMedia('(pointer: coarse)').matches;
-    document.getElementById('photoFlipButton')?.addEventListener('click', () => goTo((state + 1) % IMGS.length));
-    const photo = document.querySelector('.about-photo');
-
-    // ---- PC: mouse strokes and clicks on the photo go into one short history ----
-    const THRESH = 70, PAUSE = 110, WINDOW = 3000;
-    let ax = null, ay = null, lastMove = 0, lastDir = null, hist = [], timer;
-    const dirOf = (dx, dy) => (Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy < 0 ? 'up' : 'down'));
-    // an "up" between two "downs" (or the reverse) is just the hand returning, so it is dropped
-    const normalise = h => h.filter((d, i) => !((d === 'down' && h[i - 1] === 'up' && h[i + 1] === 'up') || (d === 'up' && h[i - 1] === 'down' && h[i + 1] === 'down')));
-    const tail = (h, pat) => h.length >= pat.length && pat.every((d, i) => h[h.length - pat.length + i] === d);
-
-    function register(tok) {
-        hist.push(tok); if (hist.length > 10) hist.shift();
-        clearTimeout(timer); timer = setTimeout(() => { hist = []; }, WINDOW);
-        const n = normalise(hist);
-        let to = -1;
-        if (state === 0 && tail(n, ['up', 'up'])) to = 1;
-        else if (state === 1 && tail(n, ['click', 'click', 'click', 'down', 'down'])) to = 2;
-        else if (state === 2 && tail(n, ['click', 'click', 'up'])) to = 3;
-        else if ((state === 2 || state === 3) && tail(n, ['up', 'up'])) to = 0;
-        if (to >= 0) { hist = []; goTo(to); }
-    }
-    if (!touchMode) {
-        window.addEventListener('mousemove', e => {
-            const now = performance.now();
-            if (ax === null || now - lastMove > PAUSE) { ax = e.clientX; ay = e.clientY; lastDir = null; }
-            lastMove = now;
-            const dx = e.clientX - ax, dy = e.clientY - ay;
-            if (Math.max(Math.abs(dx), Math.abs(dy)) < THRESH) return;
-            const d = dirOf(dx, dy);
-            if (d !== lastDir) { lastDir = d; register(d); }
-            ax = e.clientX; ay = e.clientY;
-        }, { passive: true });
-        if (photo) photo.addEventListener('click', () => register('click'));
-    }
-
-    // ---- touch: taps (and one swipe) on the photo ----
-    if (touchMode && photo) {
-        let taps = 0, lastTap = 0, armed = false, tx0 = 0, ty0 = 0;
-        photo.addEventListener('click', () => {
-            const now = performance.now(), gap = now - lastTap;
-            if (state === 1) {
-                // 5 quick taps, then wait at least 3 seconds, then one more tap
-                if (armed) {
-                    armed = false; taps = 0;
-                    if (gap >= 3000 && gap <= 15000) { lastTap = now; goTo(2); return; }
-                }
-                taps = gap <= 1200 ? taps + 1 : 1; lastTap = now;
-                if (taps >= 5) { armed = true; taps = 0; }
-            } else {
-                taps = gap <= 1200 ? taps + 1 : 1; lastTap = now;
-                if (taps >= 3) { taps = 0; goTo(TAP3[state]); }
-            }
-        });
-        // portrait to original photo: 2 quick taps, then swipe up on the photo
-        photo.addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
-        photo.addEventListener('touchend', e => {
-            const t = e.changedTouches[0], dx = t.clientX - tx0, dy = t.clientY - ty0;
-            if (state === 2 && taps === 2 && performance.now() - lastTap <= 3000 && dy <= -50 && Math.abs(dy) > Math.abs(dx)) { taps = 0; goTo(3); }
-        }, { passive: true });
-    }
-})();
-
 
 // ===== Staggered entrance for grouped items =====
 document.querySelectorAll('.grid, .skills, .interest-labels').forEach(group => {
